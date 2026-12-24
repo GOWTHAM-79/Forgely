@@ -1,0 +1,996 @@
+/* ==========================================================================
+   Vesper.ai Cinematic Landing Page Design System
+   Scoped strictly under .vesper & body.vesper-body-lock
+   ========================================================================== */
+
+/* Fonts are loaded via Google Fonts CDN in index.html */
+
+/* 2. Body-lock applied ONLY when LandingPage is mounted */
+body.vesper-body-lock {
+  background: #000000 !important;
+  color: #ffffff !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden !important;
+  position: relative !important;
+}
+
+@media (min-width: 901px) {
+  body.vesper-body-lock {
+    height: 100% !important;
+    overflow: hidden !important;
+  }
+}
+
+body.vesper-body-lock.menu-open {
+  overflow: hidden !important;
+}
+
+/* 3. Scoped root tokens & resets */
+.vesper {
+  --v-bg: #000000;
+  --v-text: #ffffff;
+  --v-muted: #9a9a9a;
+  --v-stat: #d8d8d8;
+  --v-border: rgba(255, 255, 255, 0.16);
+  --v-border-soft: rgba(255, 255, 255, 0.12);
+
+  --v-logo: 15.5px;
+  --v-logo-mark: 22px;
+  --v-nav: 14px;
+  --v-nav-h: 40px;
+  --v-btn: 13.5px;
+  --v-btn-h: 40px;
+  --v-hero-btn-h: 42px;
+  --v-h1: 48px;
+  --v-lede: 15.5px;
+  --v-badge: 12.5px;
+  --v-stat-size: 13.5px;
+  --v-header-y: 22px;
+  --v-header-x: 40px;
+  --v-stats-x: 72px;
+  --v-stats-y: 36px;
+  --v-hero-gap: 85px;
+  --v-copy-max: 860px;
+  --v-lede-max: 470px;
+
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--v-bg);
+  color: var(--v-text);
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.vesper *,
+.vesper *::before,
+.vesper *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+.vesper a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.vesper button {
+  font-family: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+/* 4. Layer stack */
+/* Grain texture - optimized with zero-cost CSS radial vignette to eliminate CPU rasterization lag */
+.vesper .grain {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  opacity: 0.2;
+  background: radial-gradient(circle at 50% 50%, transparent 65%, rgba(0, 0, 0, 0.45) 100%);
+}
+
+/* Background video container - hardware accelerated to prevent compositor stalls */
+.vesper .hero-photo {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background: #000000;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+.vesper .hero-photo video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 1;
+  display: block;
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+}
+
+/* Scrim: subtle contrast enhancer for crisp text readability over bright video scenes */
+.vesper .hero-photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(0, 0, 0, 0.05) 0%, rgba(0, 0, 0, 0.55) 100%);
+  pointer-events: none;
+}
+
+/* Main page grid layout */
+.vesper .page {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+@media (min-width: 901px) {
+  .vesper .page {
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+  }
+}
+
+/* 5. Header — 3-column grid */
+.vesper .header {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: var(--v-header-y) var(--v-header-x) 10px;
+  z-index: 50;
+  position: relative;
+}
+
+/* Left: Logo */
+.vesper .logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  justify-self: start;
+  font-size: var(--v-logo);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+  cursor: pointer;
+  user-select: none;
+}
+
+.vesper .logo svg {
+  width: var(--v-logo-mark);
+  height: var(--v-logo-mark);
+  fill: currentColor;
+  flex-shrink: 0;
+}
+
+.vesper .logo-suffix {
+  font-weight: 400;
+  opacity: 0.85;
+}
+
+/* Center: Nav with liquid-metal pills */
+.vesper #site-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-self: center;
+}
+
+.vesper .nav-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--v-nav-h);
+  padding: 0 18px;
+  border-radius: 7px;
+  overflow: hidden;
+  position: relative;
+  border: 1px solid rgba(198, 198, 198, 0.55);
+  background: linear-gradient(105deg, #050505 0%, #2a2a2a 48%, #4a4a4a 100%);
+  color: #f3f3f3;
+  font-size: var(--v-nav);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.vesper .nav-pill::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.16) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 0.6s ease;
+  pointer-events: none;
+}
+
+.vesper .nav-pill:hover {
+  border-color: rgba(235, 235, 235, 0.9);
+  background: linear-gradient(105deg, #111111 0%, #3a3a3a 45%, #6a6a6a 100%);
+  box-shadow: 0 0 18px rgba(200, 210, 230, 0.18);
+}
+
+.vesper .nav-pill:hover::before {
+  transform: translateX(120%);
+}
+
+/* Right: Header CTA button */
+.vesper .header-cta-wrapper {
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Burger menu button */
+.vesper .burger {
+  display: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 6px;
+  border: 1px solid var(--v-border);
+  background: rgba(8, 8, 8, 0.55);
+  z-index: 60;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 5px;
+  padding: 0;
+  transition: border-color 0.25s ease, background 0.25s ease;
+}
+
+.vesper .burger:hover {
+  border-color: rgba(255, 255, 255, 0.32);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.vesper .burger-bar {
+  width: 16px;
+  height: 1.5px;
+  background: #ffffff;
+  border-radius: 1px;
+  transition: transform 0.25s ease, opacity 0.2s ease;
+}
+
+.vesper.menu-active .burger-bar:nth-child(1) {
+  transform: translateY(6.5px) rotate(45deg);
+}
+
+.vesper.menu-active .burger-bar:nth-child(2) {
+  opacity: 0;
+}
+
+.vesper.menu-active .burger-bar:nth-child(3) {
+  transform: translateY(-6.5px) rotate(-45deg);
+}
+
+/* 6. Liquid-glass buttons */
+.vesper .btn {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--v-btn-h);
+  padding: 0 16px;
+  border-radius: 6px;
+  font-size: var(--v-btn);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease, color 0.35s ease, filter 0.35s ease;
+}
+
+.vesper .btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 20%, rgba(255, 255, 255, 0.45) 48%, transparent 76%);
+  transform: translateX(-130%);
+  transition: transform 0.65s ease;
+  pointer-events: none;
+}
+
+.vesper .btn:hover::after {
+  transform: translateX(130%);
+}
+
+/* Solid button */
+.vesper .btn-solid {
+  background: linear-gradient(180deg, #ffffff 0%, #e7e7e7 48%, #cfcfcf 100%);
+  color: #111111;
+  border: 1px solid #ffffff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.vesper .btn-solid:hover {
+  background: linear-gradient(180deg, #ffffff 0%, #f3f6ff 42%, #d5def2 100%);
+  border-color: #f2f6ff;
+  box-shadow: inset 0 1px 0 #ffffff, 0 0 22px rgba(186, 208, 255, 0.35), 0 8px 18px rgba(255, 255, 255, 0.12);
+}
+
+/* Hero solid hover with slightly stronger glow */
+.vesper .hero-actions .btn-solid:hover {
+  box-shadow: inset 0 1px 0 #ffffff, 0 0 26px rgba(186, 208, 255, 0.4), 0 8px 18px rgba(255, 255, 255, 0.14);
+}
+
+/* Hero ghost button (frost) */
+.vesper .btn-ghost {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.12), rgba(0, 0, 0, 0.5) 46%, rgba(150, 170, 200, 0.1));
+  color: #ffffff;
+  border: 1px solid rgba(198, 198, 198, 0.55);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.vesper .btn-ghost:hover {
+  background: linear-gradient(135deg, rgba(210, 225, 255, 0.18), rgba(0, 0, 0, 0.35) 48%, rgba(180, 195, 220, 0.16));
+  border-color: rgba(220, 230, 255, 0.8);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 0 24px rgba(170, 200, 255, 0.28);
+}
+
+.vesper .hero-actions .btn {
+  height: var(--v-hero-btn-h);
+  padding: 0 18px;
+}
+
+/* 7. Hero section — centered */
+.vesper .hero {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 24px;
+  min-height: 0;
+  width: 100%;
+}
+
+.vesper .hero-copy {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: var(--v-copy-max);
+  width: 100%;
+}
+
+/* Badge */
+.vesper .badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 22px;
+  padding: 9px 15px;
+  border: 0;
+  border-radius: 5px;
+  background: linear-gradient(90deg, #7d7d7d 0%, #2a2a2a 52%, #0a0a0a 100%);
+  color: #f2f2f2;
+  font-size: var(--v-badge);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  user-select: none;
+}
+
+.vesper .badge-star {
+  display: inline-flex;
+  width: 18px;
+  height: 20px;
+  filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.45));
+}
+
+.vesper .badge-star svg {
+  width: 100%;
+  height: 100%;
+  fill: #ffffff;
+}
+
+/* H1 headline */
+.vesper .hero h1 {
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  font-size: var(--v-h1);
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 1.12;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.vesper .headline-line {
+  display: block;
+  overflow: hidden;
+  padding: 0.06em 0.15em 0.14em;
+}
+
+.vesper .hero h1 em {
+  font-family: "Instrument Serif", "Times New Roman", Times, serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.08em;
+  letter-spacing: -0.03em;
+  color: #9a9a9a;
+}
+
+/* Lede paragraph */
+.vesper .lede {
+  max-width: var(--v-lede-max);
+  margin-top: 18px;
+  color: var(--v-muted);
+  font-size: var(--v-lede);
+  font-weight: 400;
+  line-height: 1.55;
+  letter-spacing: -0.015em;
+}
+
+/* Hero actions */
+.vesper .hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 26px;
+}
+
+/* 8. Stats footer */
+.vesper .stats {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 0 var(--v-stats-x) var(--v-stats-y);
+  padding-bottom: max(var(--v-stats-y), env(safe-area-inset-bottom));
+  color: var(--v-stat);
+  width: 100%;
+}
+
+.vesper .stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  font-size: var(--v-stat-size);
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+}
+
+.vesper .stat-icon {
+  width: 20px;
+  height: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.vesper .stat-icon-wide {
+  width: 38px;
+  height: 21px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* 9. Entrance motion system */
+.vesper .appear {
+  opacity: 1; /* Resting opacity is 1 so content is visible if animations are skipped */
+  animation-duration: 1.05s;
+  animation-fill-mode: both;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  animation-delay: var(--d, 0.08s);
+}
+
+.vesper .appear--scale {
+  animation-name: in-scale;
+}
+
+.vesper .appear--soft {
+  animation-name: in-soft;
+}
+
+.vesper .appear--mask {
+  animation-name: in-mask;
+}
+
+.vesper .appear--pop {
+  animation-name: in-pop;
+}
+
+.vesper .appear--btn {
+  animation-name: in-btn;
+}
+
+.vesper .appear--side {
+  animation-name: in-side;
+}
+
+.vesper .appear--stat {
+  animation-name: in-stat;
+}
+
+.vesper .badge-star {
+  animation: in-star 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.28s both;
+}
+
+.vesper .hero h1 em {
+  animation: in-em 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.72s both;
+}
+
+/* Added on animationend or rAF fallback */
+.vesper .appear.is-in {
+  animation: none !important;
+  opacity: 1 !important;
+  transform: none !important;
+  clip-path: none !important;
+  filter: none !important;
+}
+
+.vesper .hero-photo.is-in {
+  animation: none !important;
+  opacity: 1 !important;
+  filter: none !important;
+}
+
+/* Keyframes */
+@keyframes in-scale {
+  0% {
+    opacity: 0;
+    transform: scale(0.84);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes in-soft {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes in-mask {
+  0% {
+    opacity: 0;
+    transform: translateY(40%);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes in-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  70% {
+    transform: scale(1.03);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes in-btn {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes in-side {
+  0% {
+    opacity: 0;
+    transform: translateX(22px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes in-stat {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes in-star {
+  0% {
+    opacity: 0;
+    transform: scale(0.2) rotate(-50deg);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.2) rotate(8deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes in-em {
+  0% {
+    opacity: 0.35;
+    filter: blur(4px);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+/* 10. Mobile Menu Backdrop */
+.vesper .menu-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: rgba(8, 8, 8, 0.42);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.28s ease, visibility 0.28s ease;
+}
+
+/* 11. Responsive Breakpoints */
+
+/* ≥ 1600px */
+@media (min-width: 1600px) {
+  .vesper {
+    --v-logo: 17px;
+    --v-logo-mark: 24px;
+    --v-nav: 15px;
+    --v-nav-h: 44px;
+    --v-btn: 15px;
+    --v-btn-h: 44px;
+    --v-hero-btn-h: 48px;
+    --v-h1: 64px;
+    --v-lede: 18px;
+    --v-badge: 13.5px;
+    --v-stat-size: 15px;
+    --v-header-y: 28px;
+    --v-header-x: 64px;
+    --v-stats-x: 96px;
+    --v-stats-y: 44px;
+    --v-copy-max: 980px;
+    --v-lede-max: 540px;
+  }
+  .vesper .nav-pill {
+    padding: 0 20px;
+  }
+  .vesper .badge {
+    margin-bottom: 26px;
+  }
+  .vesper .lede {
+    margin-top: 22px;
+  }
+  .vesper .hero-actions {
+    margin-top: 30px;
+    gap: 12px;
+  }
+  .vesper .stat-icon {
+    width: 22px;
+    height: 22px;
+  }
+  .vesper .stat-icon-wide {
+    width: 45px;
+    height: 24px;
+  }
+}
+
+/* ≥ 1920px */
+@media (min-width: 1920px) {
+  .vesper {
+    --v-logo: 18px;
+    --v-logo-mark: 26px;
+    --v-nav: 16px;
+    --v-nav-h: 48px;
+    --v-btn: 16px;
+    --v-btn-h: 48px;
+    --v-hero-btn-h: 52px;
+    --v-h1: 76px;
+    --v-lede: 20px;
+    --v-badge: 14.5px;
+    --v-stat-size: 16px;
+    --v-header-y: 32px;
+    --v-header-x: 80px;
+    --v-stats-x: 120px;
+    --v-stats-y: 52px;
+    --v-copy-max: 1120px;
+    --v-lede-max: 620px;
+  }
+  .vesper #site-nav {
+    gap: 10px;
+  }
+  .vesper .nav-pill {
+    padding: 0 22px;
+  }
+  .vesper .btn {
+    padding: 0 22px;
+  }
+  .vesper .badge {
+    padding: 10px 15px;
+  }
+  .vesper .stat-icon-wide {
+    width: 48px;
+    height: 26px;
+  }
+}
+
+/* ≥ 2560px */
+@media (min-width: 2560px) {
+  .vesper {
+    --v-h1: 88px;
+    --v-lede: 22px;
+    --v-header-x: 120px;
+    --v-stats-x: 160px;
+    --v-copy-max: 1280px;
+    --v-lede-max: 680px;
+  }
+}
+
+/* 1280px – 1599px */
+@media (min-width: 1280px) and (max-width: 1599px) {
+  .vesper {
+    --v-h1: 54px;
+    --v-lede: 16px;
+    --v-header-x: 48px;
+    --v-stats-x: 80px;
+    --v-copy-max: 900px;
+  }
+}
+
+/* 901px – 1279px */
+@media (min-width: 901px) and (max-width: 1279px) {
+  .vesper {
+    --v-logo: 15px;
+    --v-nav: 13px;
+    --v-nav-h: 36px;
+    --v-btn: 13px;
+    --v-btn-h: 38px;
+    --v-hero-btn-h: 40px;
+    --v-h1: 42px;
+    --v-lede: 15px;
+    --v-badge: 12px;
+    --v-stat-size: 12.5px;
+    --v-header-y: 16px;
+    --v-header-x: 28px;
+    --v-stats-x: 36px;
+    --v-stats-y: 28px;
+    --v-hero-gap: 64px;
+    --v-copy-max: 760px;
+    --v-lede-max: 440px;
+  }
+  .vesper .nav-pill {
+    padding: 0 14px;
+  }
+  .vesper .badge {
+    margin-bottom: 16px;
+  }
+  .vesper .lede {
+    margin-top: 14px;
+  }
+  .vesper .hero-actions {
+    margin-top: 20px;
+  }
+}
+
+/* ≥ 901px and max-height 850px */
+@media (min-width: 901px) and (max-height: 850px) {
+  .vesper {
+    --v-header-y: 14px;
+    --v-stats-y: 24px;
+    --v-hero-gap: 48px;
+    --v-h1: 40px;
+  }
+  .vesper .badge {
+    margin-bottom: 12px;
+  }
+  .vesper .lede {
+    margin-top: 12px;
+  }
+  .vesper .hero-actions {
+    margin-top: 16px;
+  }
+}
+
+/* ≥ 901px and max-height 720px */
+@media (min-width: 901px) and (max-height: 720px) {
+  .vesper {
+    --v-h1: 34px;
+    --v-lede: 14px;
+    --v-hero-gap: 32px;
+    --v-stats-y: 18px;
+    --v-nav-h: 30px;
+    --v-btn-h: 34px;
+    --v-hero-btn-h: 36px;
+  }
+  .vesper .badge {
+    margin-bottom: 8px;
+  }
+}
+
+/* ≤ 900px Phone View */
+@media (max-width: 900px) {
+  .vesper {
+    --v-logo: 16px;
+    --v-btn: 15px;
+    --v-btn-h: 46px;
+    --v-hero-btn-h: 48px;
+    --v-h1: 36px;
+    --v-lede: 16.5px;
+    --v-badge: 13.5px;
+    --v-stat-size: 15px;
+    --v-header-y: 16px;
+    --v-header-x: 18px;
+    --v-stats-x: 20px;
+    --v-stats-y: 28px;
+    --v-hero-gap: 36px;
+    --v-copy-max: 100%;
+    --v-lede-max: 100%;
+  }
+
+  .vesper .page {
+    min-height: 100vh;
+    min-height: 100dvh;
+    height: auto;
+    overflow-y: auto;
+  }
+
+  .vesper .header {
+    grid-template-columns: 1fr auto auto;
+    gap: 8px;
+    padding-left: max(var(--v-header-x), env(safe-area-inset-left));
+    padding-right: max(var(--v-header-x), env(safe-area-inset-right));
+  }
+
+  .vesper .logo,
+  .vesper .header-cta-wrapper,
+  .vesper .burger {
+    z-index: 80;
+  }
+
+  .vesper .burger {
+    display: flex;
+  }
+
+  /* Full screen mobile menu */
+  .vesper .menu-backdrop {
+    display: block;
+  }
+
+  .vesper.menu-active .menu-backdrop {
+    opacity: 1;
+    visibility: visible;
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+  }
+
+  .vesper #site-nav {
+    display: none;
+  }
+
+  .vesper.menu-active #site-nav {
+    display: flex;
+    position: fixed;
+    inset: 0;
+    z-index: 45;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    background: transparent;
+    padding: max(96px, calc(env(safe-area-inset-top) + 88px)) 22px 32px;
+  }
+
+  .vesper.menu-active .nav-pill {
+    width: 100%;
+    height: 56px;
+    font-size: 19px;
+    border-radius: 10px;
+    justify-content: center;
+  }
+
+  /* Hero on mobile */
+  .vesper .hero {
+    padding: 32px 20px 48px;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Stats footer in column on mobile */
+  .vesper .stats {
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    white-space: normal;
+    text-align: center;
+  }
+
+  .vesper .stat {
+    white-space: normal;
+  }
+}
+
+/* ≤ 560px Small Mobile */
+@media (max-width: 560px) {
+  .vesper {
+    --v-h1: 34px;
+    --v-lede: 16px;
+    --v-header-x: 16px;
+  }
+
+  .vesper .hero-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .vesper .hero-actions .btn {
+    width: 100%;
+  }
+}
+
+/* 12. Prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .vesper *,
+  .vesper *::before,
+  .vesper *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .vesper .appear,
+  .vesper .hero-photo,
+  .vesper .hero h1 em,
+  .vesper .badge-star {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+    filter: none !important;
+  }
+}
